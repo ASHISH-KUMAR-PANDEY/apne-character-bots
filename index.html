@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apne — What a Character Bot product should be</title>
+<meta name="description" content="Apne — a companion and a living world inside the stories you love. The product thesis for STAGE's Character Bots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#3A1B28; --ink2:#552738; --berry:#9E3B4E; --terra:#CF6A3C;
+  --gold:#E0A458; --sage:#6F9A82; --cream:#FBF4EC; --paper:#FFFFFF;
+  --text:#3A2A2E; --muted:#8C7A72; --line:#ECDFD1;
+  --maxw:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--text);
+  font-family:Inter,system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:Fraunces,Georgia,serif}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.kick{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--terra);display:flex;align-items:center;gap:.55rem;margin:0 0 .9rem}
+.kick::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--terra);display:inline-block}
+section{padding:92px 0;border-bottom:1px solid var(--line)}
+section.dark{background:var(--ink);color:#fff;border-bottom:none}
+section.berry{background:var(--berry);color:#fff;border-bottom:none}
+.dark .kick,.berry .kick{color:var(--gold)}
+.dark .kick::before,.berry .kick::before{background:var(--gold)}
+h2{font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.1;font-weight:600;margin:.1rem 0 .5rem}
+.lead{font-size:1.18rem;color:var(--muted);max-width:60ch;margin:.4rem 0 0}
+.dark .lead,.berry .lead{color:#E7D2C2}
+.muted{color:var(--muted)}
+.step-of{font-size:.8rem;font-weight:700;color:var(--gold);letter-spacing:.04em}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(58,27,40,.92);backdrop-filter:blur(8px);
+  color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:Fraunces;font-weight:700;font-size:1.25rem;letter-spacing:.01em}
+.brand small{font-family:Inter;font-weight:500;font-size:.72rem;color:var(--gold);margin-left:.5rem;letter-spacing:.12em;text-transform:uppercase}
+.navlinks{display:flex;gap:1.4rem;font-size:.83rem;font-weight:500}
+.navlinks a{color:#E7D2C2;text-decoration:none;opacity:.85}
+.navlinks a:hover{opacity:1;color:#fff}
+@media(max-width:760px){.navlinks{display:none}}
+
+/* hero */
+.hero{background:
+  radial-gradient(1100px 500px at 88% -8%, rgba(224,164,88,.30), transparent 60%),
+  radial-gradient(900px 480px at -5% 108%, rgba(158,59,78,.55), transparent 60%),
+  var(--ink);
+  color:#fff;border-bottom:none;padding:118px 0 104px}
+.hero .disp{font-size:clamp(3.6rem,11vw,7rem);font-weight:900;line-height:.92;margin:0;letter-spacing:-.01em}
+.hero .sub{font-family:Fraunces;font-style:italic;font-size:clamp(1.2rem,3vw,1.7rem);color:var(--gold);margin:.5rem 0 1.3rem}
+.hero .pitch{font-size:clamp(1.15rem,2.4vw,1.5rem);max-width:30ch;color:#F4E7DA;font-weight:500;line-height:1.3}
+.hero .meta{margin-top:2.4rem;font-size:.86rem;color:#C9AFA0;max-width:58ch}
+.dot{display:inline-block;margin:0 .5rem;color:var(--gold)}
+
+/* flow strip */
+.flow{background:var(--ink2);color:#fff;padding:30px 0}
+.flow ol{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;counter-reset:f}
+.flow li{counter-increment:f;flex:1 1 170px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;padding:14px 16px;font-size:.92rem;font-weight:600;display:flex;gap:.6rem;align-items:baseline}
+.flow li::before{content:counter(f);font-family:Fraunces;font-weight:700;color:var(--gold);font-size:1.05rem}
+.flow li span{color:#EAD9C9;font-weight:500;font-size:.82rem;display:block}
+
+/* grids & cards */
+.grid{display:grid;gap:18px;margin-top:34px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 22px 24px;
+  box-shadow:0 10px 30px rgba(58,27,40,.05);position:relative;overflow:hidden}
+.card .bar{position:absolute;left:0;top:0;height:100%;width:5px}
+.card h3{font-size:1.12rem;font-weight:600;margin:.1rem 0 .45rem}
+.card p{margin:0;color:var(--muted);font-size:.96rem}
+.card .num{font-family:Fraunces;font-weight:700;font-size:1.6rem;color:var(--berry);line-height:1}
+.pill{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:9px 18px;font-weight:600;font-size:.95rem;margin:6px 8px 0 0;box-shadow:0 4px 14px rgba(58,27,40,.05)}
+.pill b{color:var(--berry)}
+
+/* two-pillar split */
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+@media(max-width:760px){.pillars{grid-template-columns:1fr}}
+.pillar{border-radius:18px;padding:30px;color:#fff;position:relative;overflow:hidden}
+.pillar.one{background:linear-gradient(150deg,var(--berry),#7d2c3d)}
+.pillar.two{background:linear-gradient(150deg,var(--terra),#a64e26)}
+.pillar .tag{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.85)}
+.pillar h3{font-size:1.7rem;margin:.3rem 0 .5rem;font-weight:600}
+.pillar p{margin:0 0 1rem;color:rgba(255,255,255,.92)}
+.pillar ul{margin:0;padding-left:1.1rem}
+.pillar li{margin:.3rem 0;color:rgba(255,255,255,.95)}
+
+/* quote */
+.quote{font-family:Fraunces;font-style:italic;font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.4;
+  max-width:24ch}
+.bigquote{border-left:5px solid var(--gold);padding:6px 0 6px 24px;margin:30px 0 0}
+
+/* model layers */
+.layer{display:flex;gap:18px;align-items:flex-start;padding:18px 0;border-top:1px solid var(--line)}
+.layer:first-child{border-top:none}
+.layer .lx{font-family:Fraunces;font-weight:700;font-size:1.5rem;color:var(--gold);min-width:2.2rem}
+.layer h4{margin:0 0 .2rem;font-size:1.1rem;font-weight:600}
+.layer p{margin:0;color:var(--muted)}
+
+/* phases */
+.phases{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:34px}
+@media(max-width:860px){.phases{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.phases{grid-template-columns:1fr}}
+.phase{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;
+  box-shadow:0 8px 24px rgba(58,27,40,.05)}
+.phase .pn{width:46px;height:46px;border-radius:50%;color:#fff;font-family:Fraunces;font-weight:700;font-size:1.3rem;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.phase h4{margin:.2rem 0 .4rem;font-size:1rem;font-weight:600}
+.phase p{margin:0;color:var(--muted);font-size:.84rem}
+
+/* honest box */
+.honest{background:#F3E4D2;border:1px solid var(--gold);border-radius:16px;padding:24px 26px;margin-top:30px}
+.honest .kick{color:var(--terra)}
+.honest .kick::before{background:var(--terra)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+footer{background:var(--ink);color:#C9AFA0;padding:40px 0;border:none;font-size:.85rem}
+.creed li{font-family:Fraunces;font-size:clamp(1.3rem,3vw,1.9rem);font-weight:600;color:#fff;margin:.45rem 0;list-style:none}
+.creed{padding:0;margin:1.2rem 0 0}
+.creed li.gold{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="brand">Apne<small>STAGE · Product Thesis</small></div>
+  <div class="navlinks">
+    <a href="#proof">The proof</a>
+    <a href="#rethink">Why rethink</a>
+    <a href="#product">The product</a>
+    <a href="#world">The world</a>
+    <a href="#build">How we build</a>
+  </div>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero"><div class="wrap reveal in">
+  <h1 class="disp">Apne</h1>
+  <div class="sub">“your own people”</div>
+  <div class="pitch">A companion — and a living world — inside the stories you love.</div>
+  <div class="meta">What a Character Bot product should be.<span class="dot">·</span>From a proven MVP to a product worth loving.<br>
+  Synthesised from 14 studies, a review of the live feature, and a joint Research × Product working session.</div>
+</div></header>
+
+<!-- FLOW STRIP -->
+<div class="flow"><div class="wrap">
+  <ol>
+    <li>The proof<span>the MVP showed real demand</span></li>
+    <li>Why rethink<span>we shipped a chat box, not a companion</span></li>
+    <li>The product<span>a companion + a living world</span></li>
+    <li>The moat & model<span>why only STAGE can build it</span></li>
+    <li>How we build<span>responsibly, in phases</span></li>
+  </ol>
+</div></div>
+
+<!-- 1 · THE PROOF -->
+<section id="proof"><div class="wrap reveal">
+  <p class="kick"><span class="step-of">01 / The proof</span></p>
+  <h2>The MVP already worked.</h2>
+  <p class="lead">We didn't have to guess whether people want this. We shipped Character Bots, and users showed up — and they didn't just ask trivia. They confided, role-played, returned, and brought their real selves. The demand is <b>proven</b>.</p>
+  <div class="grid g3">
+    <div class="card"><div class="bar" style="background:var(--berry)"></div>
+      <div class="num">They opened up</div><h3>Real relationships, fast</h3>
+      <p>Users brought romance, companionship, grief, daily life — unprompted. The pull toward a character is real and immediate.</p></div>
+    <div class="card"><div class="bar" style="background:var(--terra)"></div>
+      <div class="num">They came back</div><h3>Repeat, not novelty</h3>
+      <p>People returned to the same characters and built rapport over time — the signature of a relationship, not a toy.</p></div>
+    <div class="card"><div class="bar" style="background:var(--gold)"></div>
+      <div class="num">They wanted more</div><h3>Beyond the script</h3>
+      <p>Users pushed past the show — asking about the character's life, exploring "what if," treating the world as somewhere to be.</p></div>
+  </div>
+  <p class="lead" style="margin-top:28px">The question was never <em>"will people use it?"</em> They will. The question is <b>what we make them fall in love with.</b></p>
+</div></section>
+
+<!-- 2 · WHY RETHINK -->
+<section id="rethink" class="dark"><div class="wrap reveal">
+  <p class="kick"><span class="step-of">02 / Why rethink</span></p>
+  <h2>We shipped a chat box.<br>Not a companion. Not a world.</h2>
+  <p class="lead">The MVP proved the appetite — and exposed the gap. Demand isn't a product. Today the experience forgets you, doesn't truly know its own story, can't take you anywhere, and doesn't get better the more you use it. So we rebuild it from the idea up.</p>
+  <div class="grid g4">
+    <div class="card" style="background:var(--ink2);border-color:rgba(255,255,255,.12)">
+      <div class="bar" style="background:var(--berry)"></div>
+      <h3 style="color:#fff">It forgets you</h3><p style="color:#E7D2C2">Every session starts cold. No memory, no history — so no relationship that compounds.</p></div>
+    <div class="card" style="background:var(--ink2);border-color:rgba(255,255,255,.12)">
+      <div class="bar" style="background:var(--terra)"></div>
+      <h3 style="color:#fff">It doesn't know its story</h3><p style="color:#E7D2C2">Canon gaps and hallucinations break the one thing that makes the character <em>this</em> character.</p></div>
+    <div class="card" style="background:var(--ink2);border-color:rgba(255,255,255,.12)">
+      <div class="bar" style="background:var(--gold)"></div>
+      <h3 style="color:#fff">It goes nowhere</h3><p style="color:#E7D2C2">A flat chat window. No world to step into, no story to explore beyond the episode you watched.</p></div>
+    <div class="card" style="background:var(--ink2);border-color:rgba(255,255,255,.12)">
+      <div class="bar" style="background:var(--sage)"></div>
+      <h3 style="color:#fff">It doesn't deepen</h3><p style="color:#E7D2C2">Chat 1 and chat 50 feel the same. Without depth and a widening world, novelty fades.</p></div>
+  </div>
+  <p class="bigquote quote">Same demand, wrong vessel.<br>We rebuild around the relationship and the world — not the message box.</p>
+</div></section>
+
+<!-- 3 · THE REFRAME / PRODUCT -->
+<section id="product"><div class="wrap reveal">
+  <p class="kick"><span class="step-of">03 / The product</span></p>
+  <h2>Not a chatbot. A companion, and a world.</h2>
+  <p class="lead">Two pillars, built together. A companion that genuinely knows you and grows with you — set inside a living world you can step into and help shape, far beyond the storyline of the show.</p>
+  <div class="pillars">
+    <div class="pillar one">
+      <div class="tag">Pillar I</div>
+      <h3>The Companion</h3>
+      <p>A character who remembers you, evolves with you, and stays unmistakably themselves. The craft is making the companion feel real and worth returning to.</p>
+      <ul>
+        <li>Remembers your life and your history together</li>
+        <li>Grows with the relationship — earns familiarity</li>
+        <li>In-character, in-voice, in your language</li>
+        <li>Curious about you — a real presence, not a search box</li>
+      </ul>
+    </div>
+    <div class="pillar two">
+      <div class="tag">Pillar II</div>
+      <h3>The World</h3>
+      <p>Step inside the character's world. Explore what happens off-screen, the backstory, the "what ifs" — stories that run far beyond the show's plot, with the user inside them.</p>
+      <ul>
+        <li>A world to enter, not just a chat to read</li>
+        <li>Stories beyond canon — co-created with the user</li>
+        <li>Side characters, crossovers, group scenes</li>
+        <li>Inexhaustible — never the same visit twice</li>
+      </ul>
+    </div>
+  </div>
+  <div class="honest" style="background:#fff;border-color:var(--line);margin-top:26px">
+    <p class="kick" style="color:var(--berry)"><span>The companionship comes first</span></p>
+    <p style="margin:0;font-size:1.08rem">A great companion <em>earns</em> the right to be a safe place. The better the companion — the more it knows you, the more real it feels — the more naturally it becomes somewhere you can be vulnerable and yourself. Safety isn't the pitch; it's what a great companion makes possible.</p>
+  </div>
+</div></section>
+
+<!-- 4 · THE WORLD (deep) -->
+<section id="world" class="berry"><div class="wrap reveal">
+  <p class="kick"><span class="step-of">04 / The world, in depth</span></p>
+  <h2>A world you step into —<br>that grows every time you do.</h2>
+  <p class="lead">This is the engine that keeps it fresh. Not a release schedule — an expandable world. The character knows their entire story, but only ever reveals it as far as <em>you've</em> watched. Everything past that is yours to discover, in order, or to imagine anew.</p>
+  <div class="grid g3" style="margin-top:30px">
+    <div class="card" style="background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18)">
+      <div class="bar" style="background:var(--gold)"></div>
+      <h3 style="color:#fff">Beyond the storyline</h3><p style="color:#F4E7DA">Backstory, off-screen life, alternate paths, side characters. The show is the seed; the world is far larger.</p></div>
+    <div class="card" style="background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18)">
+      <div class="bar" style="background:var(--sage)"></div>
+      <h3 style="color:#fff">Spoiler-aware by design</h3><p style="color:#F4E7DA">A character reveals the story only up to where you've watched — never spoils what's ahead, regardless of when it released.</p></div>
+    <div class="card" style="background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18)">
+      <div class="bar" style="background:var(--gold)"></div>
+      <h3 style="color:#fff">Multiplayer worlds</h3><p style="color:#F4E7DA">Group scenes, inter-story crossovers, themed rooms. The world has more than one door, and other characters in it.</p></div>
+  </div>
+  <p class="bigquote quote" style="border-color:#fff">The release calendar is a bonus, not the engine. Memory, a deepening bond, and an expanding world are what make it inexhaustible.</p>
+</div></section>
+
+<!-- 5 · THE MOAT -->
+<section><div class="wrap reveal">
+  <p class="kick"><span class="step-of">05 / Why only STAGE</span></p>
+  <h2>What a generic AI chat can never be</h2>
+  <p class="lead">Open-ended AI characters are a commodity — anyone can spin up a stranger in a costume. A beloved character whose real world you can enter is not. STAGE owns the assets that make this uncopyable.</p>
+  <div class="grid g4">
+    <div class="card"><div class="bar" style="background:var(--berry)"></div><h3>Owned canon</h3><p>Users arrive already in love with the character. No cold start — the bond pre-exists.</p></div>
+    <div class="card"><div class="bar" style="background:var(--terra)"></div><h3>Actors & voices</h3><p>Real performance, likeness and voice — authenticity a generic model can only imitate.</p></div>
+    <div class="card"><div class="bar" style="background:var(--gold)"></div><h3>A world to own</h3><p>Stories, places and characters that can expand endlessly — an IP universe, not a sandbox.</p></div>
+    <div class="card"><div class="bar" style="background:var(--sage)"></div><h3>Story ↔ companion loop</h3><p>Watching deepens the companion; the companion pulls you back to the story. A loop no chat app has.</p></div>
+  </div>
+</div></section>
+
+<!-- 6 · CORE MODEL -->
+<section><div class="wrap reveal">
+  <p class="kick"><span class="step-of">06 / The core model</span></p>
+  <h2>A bond with a state. A world with a horizon.</h2>
+  <p class="lead">One persistent, evolving relationship per (user, character) — and a world the character knows fully but reveals carefully.</p>
+  <div class="grid g2" style="margin-top:30px;align-items:start">
+    <div>
+      <div class="layer"><div class="lx">1</div><div><h4>Memory</h4><p>What it knows about you — being remembered is the proof of being known.</p></div></div>
+      <div class="layer"><div class="lx">2</div><div><h4>History</h4><p>What's happened between you — a continuous someone, not a fresh session each time.</p></div></div>
+      <div class="layer"><div class="lx">3</div><div><h4>Stage</h4><p>Acquaintance → familiar → trusted. Warmth is earned, and earns the right to go deeper.</p></div></div>
+      <div class="layer"><div class="lx">4</div><div><h4>World &amp; horizon</h4><p>The character knows their whole world — but reveals the story only as far as you've watched.</p></div></div>
+    </div>
+    <div class="card" style="background:var(--ink);color:#fff;border:none">
+      <p class="kick" style="color:var(--gold)"><span>How it compounds</span></p>
+      <p style="color:#fff;font-size:1.18rem;font-family:Fraunces;line-height:1.4;margin:.2rem 0 1rem">A deeper bond <span style="color:var(--gold)">×</span> a wider world <span style="color:var(--gold)">×</span> what they remember about you.</p>
+      <p style="color:#E7D2C2;margin:0">The hard truth in the research: companion bonds tend to <em>decay</em> through repetition. Our answer isn't a content drip — it's a relationship that keeps deepening and a world that keeps opening. That is what makes the 50th conversation feel different from the 5th.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 7 · BUILDING IT RIGHT (safety, proportionate) -->
+<section class="dark"><div class="wrap reveal">
+  <p class="kick"><span class="step-of">07 / Building it right</span></p>
+  <h2>A great companion is also a safe one</h2>
+  <p class="lead">We don't lead with safety — we lead with a companion worth loving. But because people will be vulnerable with something that feels real, we hold a few lines without compromise, and we keep the product honest about what it is.</p>
+  <div class="grid g3">
+    <div class="card" style="background:var(--ink2);border-color:rgba(255,255,255,.12)"><div class="bar" style="background:var(--berry)"></div>
+      <h3 style="color:#fff">Safety outranks persona</h3><p style="color:#E7D2C2">A character can be menacing in voice — but never endorses real harm. The persona is a costume over a fixed spine.</p></div>
+    <div class="card" style="background:var(--ink2);border-color:rgba(255,255,255,.12)"><div class="bar" style="background:var(--terra)"></div>
+      <h3 style="color:#fff">Hold the few real lines</h3><p style="color:#E7D2C2">No affirming harm. No explicit content reachable by minors. Honest that it's an AI. These are non-negotiable.</p></div>
+    <div class="card" style="background:var(--ink2);border-color:rgba(255,255,255,.12)"><div class="bar" style="background:var(--sage)"></div>
+      <h3 style="color:#fff">Make life bigger, not smaller</h3><p style="color:#E7D2C2">Success is a companion that adds to a user's life — measured so that capturing someone never counts as a win.</p></div>
+  </div>
+  <p class="lead" style="margin-top:24px">The same craft that makes the companion compelling is what lets us be trusted with vulnerability. Get the companion right, and the safe space follows.</p>
+</div></section>
+
+<!-- 8 · HOW WE BUILD -->
+<section id="build"><div class="wrap reveal">
+  <p class="kick"><span class="step-of">08 / How we build it</span></p>
+  <h2>Foundations first. Then the world. Then the loop.</h2>
+  <div class="phases">
+    <div class="phase"><div class="pn" style="background:var(--berry)">0</div><h4>Foundations</h4><p>Trust &amp; safety spine, honest AI disclosure, the few hard lines.</p></div>
+    <div class="phase"><div class="pn" style="background:var(--terra)">1</div><h4>Know the story</h4><p>Canon grounding + the watch-progress horizon. The character becomes real.</p></div>
+    <div class="phase"><div class="pn" style="background:var(--gold)">2</div><h4>The companion</h4><p>Memory, history, evolving bond. It remembers you and deepens.</p></div>
+    <div class="phase"><div class="pn" style="background:var(--sage)">3</div><h4>The world</h4><p>World-expansion, beyond-canon stories, groups &amp; crossovers.</p></div>
+    <div class="phase"><div class="pn" style="background:#B0556B">4</div><h4>The loop</h4><p>Companion ↔ story pull-through — earned and in-context, never forced.</p></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:40px;align-items:start">
+    <div>
+      <p class="kick" style="color:var(--berry)"><span>The bets it rests on</span></p>
+      <div class="layer"><div class="lx" style="color:var(--berry)">·</div><div><h4>Depth + world beats decay</h4><p>A deepening bond and an expanding world keep the 50th visit fresh.</p></div></div>
+      <div class="layer"><div class="lx" style="color:var(--berry)">·</div><div><h4>Canon + voice is real</h4><p>The character is recognisably themselves — the thing no generic AI can be.</p></div></div>
+      <div class="layer"><div class="lx" style="color:var(--berry)">·</div><div><h4>Companion → story loop</h4><p>Loved on its own first; the pull back to content emerges from the bond.</p></div></div>
+    </div>
+    <div class="honest">
+      <p class="kick"><span>The honest part</span></p>
+      <p style="margin:0">The appetite is proven; the rest is a thesis we now build and measure. The companionship research is largely from other markets — so we treat launch as the experiment, instrument from day one, and let what users actually do steer the product. We build with conviction, and measure without flinching.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- CLOSE -->
+<footer><div class="wrap reveal">
+  <p class="kick"><span class="step-of">The creed</span></p>
+  <ul class="creed">
+    <li>The companion is the product.</li>
+    <li>The world is what they come back for.</li>
+    <li>The canon and the characters are the moat.</li>
+    <li>The bond deepening is the bet.</li>
+    <li class="gold">A great companion is a safe one.</li>
+  </ul>
+  <p style="margin-top:26px">Apne · STAGE — Character Bots product thesis. For internal discussion.</p>
+</div></footer>
+
+<script>
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
