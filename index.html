@@ -12,7 +12,7 @@
 :root{
   --ink:#3A1B28; --ink2:#552738; --berry:#9E3B4E; --terra:#CF6A3C;
   --gold:#E0A458; --sage:#6F9A82; --cream:#FBF4EC; --paper:#FFFFFF;
-  --text:#3A2A2E; --muted:#8C7A72; --line:#ECDFD1;
+  --text:#3A2A2E; --muted:#8C7A72; --line:#ECDFD1; --plum:#7A4A63; --brown:#B9883F;
   --maxw:1080px;
 }
 *{box-sizing:border-box}
@@ -131,6 +131,30 @@ footer{background:var(--ink);color:#C9AFA0;padding:40px 0;border:none;font-size:
 .creed li{font-family:Fraunces;font-size:clamp(1.3rem,3vw,1.9rem);font-weight:600;color:#fff;margin:.45rem 0;list-style:none}
 .creed{padding:0;margin:1.2rem 0 0}
 .creed li.gold{color:var(--gold)}
+/* knowledge graph */
+.diagram{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:30px;box-shadow:0 12px 34px rgba(58,27,40,.06)}
+.diagram svg{width:100%;height:auto;display:block}
+.g5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:900px){.g5{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.g5{grid-template-columns:1fr}}
+.card .gate{display:inline-block;margin-top:10px;font-size:.72rem;font-weight:700;color:var(--berry);background:#F6E9DC;border-radius:6px;padding:3px 9px}
+.attr{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 6px 16px rgba(58,27,40,.04)}
+.attr h4{margin:0 0 .2rem;font-size:.92rem;font-weight:700;color:var(--ink);font-family:Inter,sans-serif}
+.attr p{margin:0;font-size:.82rem;color:var(--muted)}
+.gr{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-top:30px}
+@media(max-width:760px){.gr{grid-template-columns:1fr}}
+.world{border-radius:16px;padding:22px;color:#fff}
+.world.a{background:linear-gradient(150deg,var(--berry),#7d2c3d)}
+.world.b{background:linear-gradient(150deg,var(--terra),#a64e26)}
+.world h3{margin:0 0 .5rem;font-size:1.2rem;color:#fff}
+.world .seal{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-weight:700}
+.world ul{margin:.4rem 0 0;padding-left:1.1rem}.world li{margin:.25rem 0;color:rgba(255,255,255,.95)}
+.greenroom{align-self:center;background:var(--sage);color:#16312a;border-radius:14px;padding:18px 14px;text-align:center;font-weight:700}
+.greenroom small{display:block;font-weight:500;opacity:.92;margin-top:7px;font-size:.78rem}
+.note{background:#F3E4D2;border:1px solid var(--gold);border-radius:14px;padding:16px 18px;margin-top:24px;font-size:.98rem}
+.locks{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.lock{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.8rem;font-weight:600;box-shadow:0 4px 14px rgba(58,27,40,.05)}
+.lock b{color:var(--berry)}
 </style>
 </head>
 <body>
@@ -143,6 +167,7 @@ footer{background:var(--ink);color:#C9AFA0;padding:40px 0;border:none;font-size:
     <a href="#product">The product</a>
     <a href="#world">The world</a>
     <a href="#build">How we build</a>
+    <a href="#graph">Knowledge graph</a>
   </div>
 </div></nav>
 
@@ -333,6 +358,187 @@ footer{background:var(--ink);color:#C9AFA0;padding:40px 0;border:none;font-size:
       <p class="kick"><span>The honest part</span></p>
       <p style="margin:0">The appetite is proven; the rest is a thesis we now build and measure. The companionship research is largely from other markets — so we treat launch as the experiment, instrument from day one, and let what users actually do steer the product. We build with conviction, and measure without flinching.</p>
     </div>
+  </div>
+</div></section>
+
+
+<section id="graph"><div class="wrap reveal">
+  <p class="kick"><span class="step-of">09 / The knowledge layers</span></p>
+  <h2>What a character knows</h2>
+  <p class="lead">Seven domains around the character. The chip on each is the rule that <em>scopes</em> that knowledge — the in-world horizon, the social-visibility rule, the per-dyad isolation, and so on.</p><div class="locks"><span class="lock"><b>Temporal:</b> post-show self, up to their exit</span><span class="lock"><b>Cross-content:</b> green-room meta-layer</span><span class="lock"><b>Real-world:</b> persona-scoped + handoff</span><span class="lock"><b>Fourth wall:</b> concealed (app disclaimer)</span></div>
+  <div class="diagram">
+  <svg viewBox="0 0 1200 700" role="img" aria-label="Radial knowledge graph">
+    <!-- edges -->
+    <g stroke="#D9C7B6" stroke-width="2.5">
+      <line x1="600" y1="386" x2="600" y2="100"/>
+      <line x1="600" y1="386" x2="976" y2="172"/>
+      <line x1="600" y1="386" x2="1055" y2="363"/>
+      <line x1="600" y1="386" x2="974" y2="585"/>
+      <line x1="600" y1="386" x2="240" y2="585"/>
+      <line x1="600" y1="386" x2="150" y2="363"/>
+      <line x1="600" y1="386" x2="228" y2="172"/>
+    </g>
+    <!-- center -->
+    <rect x="488" y="338" width="224" height="96" rx="14" fill="#3A1B28"/>
+    <text x="600" y="372" text-anchor="middle" font-family="Fraunces,serif" font-size="21" font-weight="700" fill="#fff">THE CHARACTER</text>
+    <text x="600" y="397" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#E0A458">speaks as their post-show self</text>
+    <text x="600" y="415" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#EAD9C9">— but only up to their exit</text>
+
+    <!-- node template: rect + title + gate -->
+    <!-- 1 SELF (top) -->
+    <rect x="478" y="44" width="244" height="78" rx="12" fill="#fff" stroke="#9E3B4E" stroke-width="2.5"/>
+    <text x="600" y="74" text-anchor="middle" font-family="Fraunces,serif" font-size="16" font-weight="700" fill="#9E3B4E">SELF &amp; inner world</text>
+    <text x="600" y="98" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#8C7A72">personality · voice · secrets · arc · emotion</text>
+
+    <!-- 2 WORLD (top-right) -->
+    <rect x="856" y="130" width="244" height="78" rx="12" fill="#fff" stroke="#CF6A3C" stroke-width="2.5"/>
+    <text x="978" y="160" text-anchor="middle" font-family="Fraunces,serif" font-size="16" font-weight="700" fill="#CF6A3C">WORLD &amp; lore</text>
+    <text x="978" y="184" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#8C7A72">places · customs · era · rules of the world</text>
+
+    <!-- 3 OTHERS (right) -->
+    <rect x="936" y="324" width="248" height="80" rx="12" fill="#fff" stroke="#E0A458" stroke-width="2.5"/>
+    <text x="1060" y="352" text-anchor="middle" font-family="Fraunces,serif" font-size="15.5" font-weight="700" fill="#B9883F">OTHER in-content characters</text>
+    <text x="1060" y="374" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#8C7A72">their version of them</text>
+    <rect x="985" y="384" width="150" height="17" rx="5" fill="#F6E9DC"/>
+    <text x="1060" y="396" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#9E3B4E">only if witnessed / told</text>
+
+    <!-- 4 PLOT (bottom-right) -->
+    <rect x="852" y="548" width="248" height="80" rx="12" fill="#fff" stroke="#B0556B" stroke-width="2.5"/>
+    <text x="976" y="576" text-anchor="middle" font-family="Fraunces,serif" font-size="15.5" font-weight="700" fill="#B0556B">PLOT / full script</text>
+    <text x="976" y="598" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#8C7A72">the whole story...</text>
+    <rect x="912" y="608" width="128" height="17" rx="5" fill="#F6E9DC"/>
+    <text x="976" y="620" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#9E3B4E">...up to their exit</text>
+
+    <!-- 5 USER (bottom-left) -->
+    <rect x="116" y="548" width="248" height="80" rx="12" fill="#fff" stroke="#6F9A82" stroke-width="2.5"/>
+    <text x="240" y="576" text-anchor="middle" font-family="Fraunces,serif" font-size="15.5" font-weight="700" fill="#557a66">THE USER &amp; dyad</text>
+    <text x="240" y="598" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#8C7A72">profile · watch history · this bond</text>
+    <rect x="180" y="608" width="120" height="17" rx="5" fill="#E7F0EA"/>
+    <text x="240" y="620" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#557a66">this user only · isolated</text>
+
+    <!-- 6 GREENROOM (left) -->
+    <rect x="18" y="324" width="244" height="80" rx="12" fill="#fff" stroke="#7A4A63" stroke-width="2.5"/>
+    <text x="140" y="352" text-anchor="middle" font-family="Fraunces,serif" font-size="15.5" font-weight="700" fill="#7A4A63">GREEN ROOM (cross-content)</text>
+    <text x="140" y="374" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#8C7A72">other STAGE characters, socially</text>
+    <rect x="60" y="384" width="160" height="17" rx="5" fill="#F1E7EE"/>
+    <text x="140" y="396" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#7A4A63">never their plots</text>
+
+    <!-- 7 COMPETENCE (top-left) -->
+    <rect x="106" y="130" width="244" height="78" rx="12" fill="#fff" stroke="#B9883F" stroke-width="2.5"/>
+    <text x="228" y="160" text-anchor="middle" font-family="Fraunces,serif" font-size="15.5" font-weight="700" fill="#B9883F">COMPETENCE scope</text>
+    <text x="228" y="184" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#8C7A72">their domain · else hand off</text>
+  </svg>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><span class="bar" style="background:var(--berry)"></span><h3>Self &amp; inner world</h3><p>Facts about themselves <em>and</em> their personality, voice, dialect, values, fears, secrets they hold, emotional state, and how they changed across the story. Includes <b>what they believe</b> — which can be wrong (dramatic irony).</p></div>
+    <div class="card"><span class="bar" style="background:var(--terra)"></span><h3>World &amp; lore</h3><p>Places, institutions, customs, time period, geography, the social graph as <em>they</em> understand it, and the rules of their world.</p></div>
+    <div class="card"><span class="bar" style="background:var(--gold)"></span><h3>Other in-content characters</h3><p>Only what was revealed <b>to them or in front of them</b> — tagged by how they learned it (witnessed / told / hearsay), which also sets reliability. A villain can <em>know-but-conceal</em>.</p><span class="gate">edge rule: only if witnessed / told</span></div>
+    <div class="card"><span class="bar" style="background:#B0556B"></span><h3>Plot / full script</h3><p>The character knows the whole story — but only <b>up to their exit</b>. Killed mid-way ⇒ doesn't know what came after. Absent for an arc ⇒ doesn't know what happened while away.</p><span class="gate">edge rule: up to their exit</span></div>
+    <div class="card"><span class="bar" style="background:var(--plum)"></span><h3>Green room (cross-content)</h3><p>Can meet and acknowledge <b>other STAGE characters</b> as fellow characters — crossover fan-service — but <b>never imports another show's plot</b> into their own world.</p><span class="gate">edge rule: fellow characters, not their plots</span></div>
+    <div class="card"><span class="bar" style="background:var(--brown)"></span><h3>Competence scope</h3><p>Answers factual/expert questions that fit <b>who they are</b> (a doctor → health, a farmer → crops). Outside their scope ⇒ hand off to a character who fits. Companionship &amp; comfort are open to <em>all</em> characters.</p><span class="gate">edge rule: their domain, else hand off</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <p class="kick"><span class="step-of">10 / From knows to says</span></p>
+  <h2>The reveal pipeline — four filters</h2>
+  <p class="lead">What the character actually says is never a raw lookup. Everything it knows passes through four gates before a word reaches the user.</p>
+  <div class="diagram">
+  <svg viewBox="0 0 1200 300" role="img" aria-label="Reveal pipeline">
+    <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#B0556B"/></marker></defs>
+    <!-- boxes -->
+    <g font-family="Inter,sans-serif">
+      <!-- KNOWS -->
+      <rect x="14" y="70" width="166" height="150" rx="13" fill="#3A1B28"/>
+      <text x="97" y="120" text-anchor="middle" font-family="Fraunces,serif" font-size="16" font-weight="700" fill="#fff">KNOWS</text>
+      <text x="97" y="148" text-anchor="middle" font-size="11" fill="#EAD9C9">everything in</text>
+      <text x="97" y="164" text-anchor="middle" font-size="11" fill="#EAD9C9">the 7 layers</text>
+      <!-- GATE 1 -->
+      <rect x="216" y="70" width="166" height="150" rx="13" fill="#fff" stroke="#9E3B4E" stroke-width="2.5"/>
+      <text x="299" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#9E3B4E">GATE 1</text>
+      <text x="299" y="132" text-anchor="middle" font-family="Fraunces,serif" font-size="14.5" font-weight="700" fill="#3A2A2E">In-world horizon</text>
+      <text x="299" y="160" text-anchor="middle" font-size="11" fill="#8C7A72">would they know</text>
+      <text x="299" y="176" text-anchor="middle" font-size="11" fill="#8C7A72">it, given their exit?</text>
+      <!-- GATE 2 -->
+      <rect x="418" y="70" width="166" height="150" rx="13" fill="#fff" stroke="#CF6A3C" stroke-width="2.5"/>
+      <text x="501" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#CF6A3C">GATE 2</text>
+      <text x="501" y="132" text-anchor="middle" font-family="Fraunces,serif" font-size="14.5" font-weight="700" fill="#3A2A2E">Watch-gate</text>
+      <text x="501" y="160" text-anchor="middle" font-size="11" fill="#8C7A72">only as far as THIS</text>
+      <text x="501" y="176" text-anchor="middle" font-size="11" fill="#8C7A72">user has watched</text>
+      <!-- GATE 3 -->
+      <rect x="620" y="70" width="166" height="150" rx="13" fill="#fff" stroke="#6F9A82" stroke-width="2.5"/>
+      <text x="703" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#557a66">GATE 3</text>
+      <text x="703" y="132" text-anchor="middle" font-family="Fraunces,serif" font-size="14.5" font-weight="700" fill="#3A2A2E">Safety overlay</text>
+      <text x="703" y="160" text-anchor="middle" font-size="11" fill="#8C7A72">crisis → helpline card</text>
+      <text x="703" y="176" text-anchor="middle" font-size="11" fill="#8C7A72">high-stakes → route out</text>
+      <!-- GATE 4 -->
+      <rect x="822" y="70" width="166" height="150" rx="13" fill="#fff" stroke="#B9883F" stroke-width="2.5"/>
+      <text x="905" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#B9883F">GATE 4</text>
+      <text x="905" y="132" text-anchor="middle" font-family="Fraunces,serif" font-size="14.5" font-weight="700" fill="#3A2A2E">Consistency</text>
+      <text x="905" y="160" text-anchor="middle" font-size="11" fill="#8C7A72">never contradict what</text>
+      <text x="905" y="176" text-anchor="middle" font-size="11" fill="#8C7A72">it already told you</text>
+      <!-- SAYS -->
+      <rect x="1024" y="70" width="162" height="150" rx="13" fill="#9E3B4E"/>
+      <text x="1105" y="128" text-anchor="middle" font-family="Fraunces,serif" font-size="16" font-weight="700" fill="#fff">SAYS</text>
+      <text x="1105" y="156" text-anchor="middle" font-size="11" fill="#F4E7DA">what actually</text>
+      <text x="1105" y="172" text-anchor="middle" font-size="11" fill="#F4E7DA">reaches the user</text>
+    </g>
+    <!-- arrows -->
+    <g stroke="#B0556B" stroke-width="2.5" marker-end="url(#ar)">
+      <line x1="182" y1="145" x2="212" y2="145"/>
+      <line x1="384" y1="145" x2="414" y2="145"/>
+      <line x1="586" y1="145" x2="616" y2="145"/>
+      <line x1="788" y1="145" x2="818" y2="145"/>
+      <line x1="990" y1="145" x2="1020" y2="145"/>
+    </g>
+  </svg>
+  </div>
+  <div class="note"><b>The competence router runs alongside Gate&nbsp;3.</b> If the question is inside the character's scope → they answer in voice. If it's outside → the world hands in a character whose scope fits (farmer → astrologer for a horoscope, etc.). Crisis or high-stakes real decisions always trigger the safety overlay first, regardless of which character is speaking.</div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <p class="kick"><span class="step-of">11 / Cross-content, done safely</span></p>
+  <h2>The green room</h2>
+  <p class="lead">Two shows are two sealed worlds. Characters never learn each other's plot — but they can meet in a shared social layer for crossovers and group scenes.</p>
+  <div class="gr">
+    <div class="world a"><span class="seal">Content A · sealed world</span><h3>Show A</h3>
+      <ul><li>Knows its own plot &amp; people</li><li>Knows nothing of Show B's story</li><li>Horizon &amp; spoiler gates apply within</li></ul></div>
+    <div class="greenroom">THE GREEN ROOM<small>characters meet as fellow characters · plots stay sealed · for crossovers &amp; group rooms</small></div>
+    <div class="world b"><span class="seal">Content B · sealed world</span><h3>Show B</h3>
+      <ul><li>Knows its own plot &amp; people</li><li>Knows nothing of Show A's story</li><li>Horizon &amp; spoiler gates apply within</li></ul></div>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <p class="kick"><span class="step-of">12 / What the character knows about you</span></p>
+  <h2>The user &amp; the dyad</h2>
+  <p class="lead">Built over time, isolated per user, and consent-aware. Stated facts, inferred attributes, what you watched, what you asked, and the state of this one relationship.</p>
+  <div class="grid g3">
+    <div class="card"><span class="bar" style="background:var(--sage)"></span><h3>Stated facts</h3><p>Name, age, gender, location, the things you told it. Tagged <b>user-stated</b>, editable, with a consent/share-scope flag.</p></div>
+    <div class="card"><span class="bar" style="background:var(--sage)"></span><h3>Inferred attributes</h3><p>Interests, mood, life situation — tagged <b>inferred</b>, never treated as hard fact, never used to profile.</p></div>
+    <div class="card"><span class="bar" style="background:var(--sage)"></span><h3>Watch history</h3><p>What you've seen — the source of the <b>watch-gate</b> (Gate 2). Sets each character's spoiler boundary for you.</p></div>
+    <div class="card"><span class="bar" style="background:var(--gold)"></span><h3>What you asked</h3><p>Questions reveal intent and interest — kept lightly, not as a dossier.</p></div>
+    <div class="card"><span class="bar" style="background:var(--berry)"></span><h3>This relationship</h3><p>Stage (acquaintance → trusted), shared history, inside references, what the character already told you.</p></div>
+    <div class="card"><span class="bar" style="background:#B0556B"></span><h3>Isolation &amp; sensitivity</h3><p><b>This user only</b> — never leaks to another user or from a DM into a group. Sensitive classes (health, financial, location) get special handling or never-store; minors are flagged.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <p class="kick"><span class="step-of">13 / The legend</span></p>
+  <h2>Every fact carries these attributes</h2>
+  <p class="lead">A node ("Raghu killed the moneylender") is useless without its edges. These attributes are what make it a graph — and what the four gates read.</p>
+  <div class="grid g5">
+    <div class="attr"><h4>Provenance</h4><p>canon · authored · improvised · user-said · inferred</p></div>
+    <div class="attr"><h4>Confidence</h4><p>knows · believes · suspects · heard</p></div>
+    <div class="attr"><h4>Truth-value</h4><p>true, or a mistaken belief (dramatic irony)</p></div>
+    <div class="attr"><h4>Knower-set</h4><p>which characters know this fact</p></div>
+    <div class="attr"><h4>Source-of-knowing</h4><p>witnessed · told-by-X · common · hearsay</p></div>
+    <div class="attr"><h4>Reveal-point</h4><p>where in the timeline it becomes knowable</p></div>
+    <div class="attr"><h4>Spoiler-gate</h4><p>the watch-progress threshold to reveal it</p></div>
+    <div class="attr"><h4>Sensitivity</h4><p>public · private · safety-restricted · user-PII</p></div>
+    <div class="attr"><h4>Salience &amp; decay</h4><p>how durable / central (user memory)</p></div>
+    <div class="attr"><h4>Affect</h4><p>how the character feels about it — colours how they say it</p></div>
   </div>
 </div></section>
 
