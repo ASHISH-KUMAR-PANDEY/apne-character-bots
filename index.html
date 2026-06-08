@@ -155,6 +155,20 @@ footer{background:var(--ink);color:#C9AFA0;padding:40px 0;border:none;font-size:
 .locks{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .lock{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.8rem;font-weight:600;box-shadow:0 4px 14px rgba(58,27,40,.05)}
 .lock b{color:var(--berry)}
+/* interactive graph */
+.ograph{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:22px;align-items:start}
+@media(max-width:780px){.ograph{grid-template-columns:1fr}}
+#og-svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 34px rgba(58,27,40,.06);touch-action:none}
+.og-node{cursor:pointer}
+.og-node circle{transition:opacity .2s}
+.og-node:hover circle{stroke:#fff;stroke-width:3}
+.og-edge{stroke:#D9C7B6;stroke-width:2;transition:opacity .2s}
+.dim{opacity:.13}
+.og-detail{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 12px 34px rgba(58,27,40,.06)}
+.og-detail h3{margin:.1rem 0 .5rem;font-size:1.25rem}
+.og-detail .rule{display:inline-block;margin-bottom:.7rem;font-size:.72rem;font-weight:700;letter-spacing:.04em;color:var(--berry);background:#F6E9DC;border-radius:6px;padding:4px 10px}
+.og-detail p{margin:0;color:var(--muted);font-size:.96rem;line-height:1.55}
+.og-hint{font-size:.85rem;color:var(--muted);margin-top:14px;font-style:italic}
 </style>
 </head>
 <body>
@@ -366,6 +380,12 @@ footer{background:var(--ink);color:#C9AFA0;padding:40px 0;border:none;font-size:
   <p class="kick"><span class="step-of">09 / The knowledge layers</span></p>
   <h2>What a character knows</h2>
   <p class="lead">Seven domains around the character. The chip on each is the rule that <em>scopes</em> that knowledge — the in-world horizon, the social-visibility rule, the per-dyad isolation, and so on.</p><div class="locks"><span class="lock"><b>Temporal:</b> post-show self, up to their exit</span><span class="lock"><b>Cross-content:</b> green-room meta-layer</span><span class="lock"><b>Real-world:</b> persona-scoped + handoff</span><span class="lock"><b>Fourth wall:</b> concealed (app disclaimer)</span></div>
+  <p class="lead" style="margin-top:22px">Explore it like a graph — <b>click any node</b> to read what it means, hover to see what connects, drag to rearrange.</p>
+  <div class="ograph">
+    <svg id="og-svg" viewBox="0 0 760 520" role="img" aria-label="Interactive character knowledge graph"></svg>
+    <div id="og-detail" class="og-detail"></div>
+  </div>
+  <p class="og-hint">Below: the same map, annotated with every rule.</p>
   <div class="diagram">
   <svg viewBox="0 0 1200 700" role="img" aria-label="Radial knowledge graph">
     <!-- edges -->
@@ -558,6 +578,54 @@ footer{background:var(--ink);color:#C9AFA0;padding:40px 0;border:none;font-size:
 <script>
 const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+<script>
+(function(){
+  var svg=document.getElementById('og-svg'); if(!svg) return;
+  var NS='http://www.w3.org/2000/svg';
+  var nodes=[
+   {id:'The Character',c:'#3A1B28',hub:true,r:28,rule:'the centre',d:'Speaks as their post-show self — but only up to the point they exit the story.'},
+   {id:'Self',c:'#9E3B4E',r:15,rule:'who they are',d:'Personality, voice, secrets, how they changed and how they feel now. They can even hold a mistaken belief — it makes them feel real.'},
+   {id:'World',c:'#CF6A3C',r:15,rule:'their world',d:'The places, customs, era and rules of the world they live in — mostly shared knowledge.'},
+   {id:'Other Characters',c:'#B9883F',r:21,rule:'only if witnessed / told',d:'The other people in their story — but only what they saw or were told. A villain can know something yet conceal it.'},
+   {id:'Plot',c:'#B0556B',r:16,rule:'up to their exit',d:'The full story — but only up to their exit, and never spoiled past where you have watched.'},
+   {id:'The User',c:'#6F9A82',r:16,rule:'this user only',d:'What they know about you: your profile, watch history and your bond. Kept to you alone — and your watch history sets the spoiler line.'},
+   {id:'Green Room',c:'#7A4A63',r:15,rule:'never their plots',d:'Characters from other shows can meet socially here — but never know each other’s plots.'},
+   {id:'Competence',c:'#C0843C',r:15,rule:'their domain, else hand off',d:'What they’re expert in (a doctor knows health). Outside it they hand off to a fitting character; serious real-life matters route to real help.'}
+  ];
+  var links=[['The Character','Self'],['The Character','World'],['The Character','Other Characters'],['The Character','Plot'],['The Character','The User'],['The Character','Green Room'],['The Character','Competence'],['The User','Plot'],['Plot','Other Characters'],['World','Other Characters'],['Competence','Other Characters'],['Green Room','Other Characters']];
+  var byId={}; nodes.forEach(function(n){byId[n.id]=n;});
+  var cx=380,cy=245,rx=255,ry=165;
+  var spokes=nodes.filter(function(n){return !n.hub;});
+  byId['The Character'].x=cx; byId['The Character'].y=cy;
+  spokes.forEach(function(n,i){var a=(-90+i*(360/spokes.length))*Math.PI/180;n.x=cx+rx*Math.cos(a);n.y=cy+ry*Math.sin(a);});
+  var nbr={}; nodes.forEach(function(n){nbr[n.id]={};nbr[n.id][n.id]=1;});
+  links.forEach(function(l){nbr[l[0]][l[1]]=1;nbr[l[1]][l[0]]=1;});
+  var edgeEls=[];
+  links.forEach(function(l){var a=byId[l[0]],b=byId[l[1]];var ln=document.createElementNS(NS,'line');ln.setAttribute('class','og-edge');ln.setAttribute('x1',a.x);ln.setAttribute('y1',a.y);ln.setAttribute('x2',b.x);ln.setAttribute('y2',b.y);ln.__a=l[0];ln.__b=l[1];svg.appendChild(ln);edgeEls.push(ln);});
+  nodes.forEach(function(n){
+    var g=document.createElementNS(NS,'g');g.setAttribute('class','og-node');g.setAttribute('transform','translate('+n.x+','+n.y+')');
+    var c=document.createElementNS(NS,'circle');c.setAttribute('r',n.r);c.setAttribute('fill',n.c);g.appendChild(c);
+    var t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('y',n.r+16);t.setAttribute('font-size',n.hub?'14':'12.5');t.setAttribute('font-weight','700');t.setAttribute('fill','#3A2A2E');t.textContent=n.id;g.appendChild(t);
+    n.g=g;
+    g.addEventListener('mouseenter',function(){hi(n.id);});
+    g.addEventListener('mouseleave',clr);
+    g.addEventListener('click',function(){sel(n);});
+    g.addEventListener('pointerdown',function(e){drag(e,n);});
+    svg.appendChild(g);
+  });
+  function redraw(){edgeEls.forEach(function(ln){var a=byId[ln.__a],b=byId[ln.__b];ln.setAttribute('x1',a.x);ln.setAttribute('y1',a.y);ln.setAttribute('x2',b.x);ln.setAttribute('y2',b.y);});}
+  function hi(id){nodes.forEach(function(n){n.g.classList.toggle('dim',!nbr[id][n.id]);});edgeEls.forEach(function(ln){ln.classList.toggle('dim',!(ln.__a===id||ln.__b===id));});}
+  function clr(){nodes.forEach(function(n){n.g.classList.remove('dim');});edgeEls.forEach(function(ln){ln.classList.remove('dim');});}
+  var detail=document.getElementById('og-detail');
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function sel(n){detail.innerHTML='<span class="rule">'+esc(n.rule)+'</span><h3>'+esc(n.id)+'</h3><p>'+esc(n.d)+'</p>';}
+  function drag(e,n){e.preventDefault();var pt=svg.createSVGPoint();
+    function mv(ev){pt.x=ev.clientX;pt.y=ev.clientY;var m=svg.getScreenCTM();if(!m)return;var p=pt.matrixTransform(m.inverse());n.x=p.x;n.y=p.y;n.g.setAttribute('transform','translate('+n.x+','+n.y+')');redraw();}
+    function up(){window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);}
+    window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);}
+  sel(byId['The Character']);
+})();
 </script>
 </body>
 </html>
